@@ -62,6 +62,7 @@ if ($eventsCount > 0) {
     foreach (\array_keys($eventsAll) as $i) {
         $event = $eventsAll[$i]->getValuesEvents(true);
         if ($event) {
+            $event['perm_edit'] = $permissionsHandler->permEventEdit($i, $event['submitter']);
             $keywords[] = $event['name'];
             $GLOBALS['xoopsTpl']->append('events_list', $event);
         }
@@ -75,8 +76,6 @@ if ($eventsCount > 0) {
         $GLOBALS['xoopsTpl']->assign('pagenav', $pagenav->renderNav());
     }
     $GLOBALS['xoopsTpl']->assign('token_wgholiday', $GLOBALS['xoopsSecurity']->getTokenHTML());
-    $permEdit = \is_object($GLOBALS['xoopsUser']) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
-    $GLOBALS['xoopsTpl']->assign('perm_edit',$permEdit);
 }
 
 // Meta keywords

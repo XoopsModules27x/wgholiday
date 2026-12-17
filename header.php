@@ -27,7 +27,9 @@ $moduleDirName = \basename(__DIR__);
 $xoBreadcrumbs = [];
 // Get instance of module
 $helper = \XoopsModules\Wgholiday\Helper::getInstance();
-$eventsHandler = $helper->getHandler('Events');
+// get handlers
+$eventsHandler      = $helper->getHandler('Events');
+$permissionsHandler = $helper->getHandler('Permissions');
 // 
 $myts = MyTextSanitizer::getInstance();
 // Default Css Style

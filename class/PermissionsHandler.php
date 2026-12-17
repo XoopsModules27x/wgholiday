@@ -22,7 +22,10 @@ defined('XOOPS_ROOT_PATH') || exit('Restricted access');
  * @package        wgholiday
  * @author         Wedega - Email:<webmaster@wedega.com> - Website:<https://wedega.com>
  */
-\defined('\XOOPS_ROOT_PATH') || exit('Restricted access');
+
+use XoopsModules\Wgholiday;
+use XoopsModule;
+
 
 /**
  * Class Object Handler Permissions
@@ -31,11 +34,131 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
 {
     /**
      * Constructor
-     *
-     * @param \XoopsDatabase $db
      */
-    public function __construct(\XoopsDatabase $db)
+    public function __construct()
     {
+    }
+
+    /******************************************
+     * Global permissions
+    /*******************************************/
+
+    /**
+     * @private function getPermGlobal
+     * returns right for given perm
+     * @param $constantPerm
+     * @return bool
+     */
+    private function getPermGlobal($constantPerm): bool
+    {
+        global $xoopsUser;
+
+        $moduleDirName = \basename(\dirname(__DIR__));
+        $mid = XoopsModule::getByDirname($moduleDirName)->mid();
+        $currentuid = 0;
+        if (isset($xoopsUser) && \is_object($xoopsUser)) {
+            if ($xoopsUser->isAdmin($mid)) {
+                return true;
+            }
+            $currentuid = $xoopsUser->uid();
+        }
+        $grouppermHandler = \xoops_getHandler('groupperm');
+
+        $memberHandler = \xoops_getHandler('member');
+        if (0 === $currentuid) {
+            $my_group_ids = [\XOOPS_GROUP_ANONYMOUS];
+        } else {
+            $my_group_ids = $memberHandler->getGroupsByUser($currentuid);
+        }
+        return $grouppermHandler->checkRight('wgholiday_global', $constantPerm, $my_group_ids, $mid);
+
+    }
+
+    /**
+     * @public function permGlobalApprove
+     * returns right for global approve
+     *
+     * @return bool
+     */
+    /*public function getPermGlobalApprove()
+    {
+        return $this->getPermGlobal(Constants::PERM_GLOBAL_APPROVE);
+    }*/
+
+    /**
+     * @public function permGlobalSubmit
+     * returns right for global submit
+     *
+     * @return bool
+     */
+    public function getPermGlobalSubmit(): bool
+    {
+        return $this->getPermGlobal(Constants::PERM_GLOBAL_SUBMIT);
+    }
+
+    /**
+     * @public function getPermGlobalEditAll
+     * returns right for global edit all events
+     *
+     * @return bool
+     */
+    public function getPermGlobalEditAll(): bool
+    {
+        return $this->getPermGlobal(Constants::PERM_GLOBAL_EDIT_ALL);
+    }
+
+    /**
+     * @public function getPermGlobalEditOwn
+     * returns right for global edit own events
+     *
+     * @return bool
+     */
+    public function getPermGlobalEditOwn(): bool
+    {
+        return $this->getPermGlobal(Constants::PERM_GLOBAL_EDIT_OWN);
+    }
+
+    /**
+     * @public function permGlobalView
+     * returns right for global view
+     *
+     * @return bool
+     */
+    /*
+    public function getPermGlobalView(): bool
+    {
+        return $this->getPermGlobal(Constants::PERM_GLOBAL_VIEW);
+    }
+    */
+
+
+    /**
+     * get perms for current user to view event
+     *
+     * @param  int $evId
+     * @param  int $evSubmitter
+     * @return bool
+     */
+    public function permEventEdit(int $evId = 0, int $evSubmitter = 0): bool
+    {
+        global $xoopsUser;
+
+        if ($this->getPermGlobalEditAll()) {
+            return true;
+        } else {
+            if (isset($xoopsUser) && \is_object($xoopsUser)) {
+                $mid = XoopsModule::getByDirname('wgholiday')->mid();
+                if ($xoopsUser->isAdmin($mid)) {
+                    return true;
+                }
+                $currentuid = $xoopsUser->uid();
+                if ($this->getPermGlobalEditOwn() && $currentuid == $evSubmitter) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -68,4 +191,5 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
 
         return $grouppermHandler->checkRight('wgholiday_eventview', $evId, $my_group_ids, $mid);
     }
+
 }

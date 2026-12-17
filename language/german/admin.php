@@ -116,5 +116,15 @@ require_once __DIR__ . '/main.php';
 \define('_AM_WGHOLIDAY_SUPPORT_FORUM', 'Support-Forum');
 \define('_AM_WGHOLIDAY_DONATION_AMOUNT', 'Spendenbetrag');
 \define('_AM_WGHOLIDAY_MAINTAINEDBY', ' wird gepflegt von ');
-// ---------------- Ende ----------------
-
+// Permissions
+\define('_AM_WGHOLIDAY_PERM_GLOBAL', 'Globale Berechtigungen');
+\define('_AM_WGHOLIDAY_PERM_GLOBAL_DESC', 'Globale Berechtigungen für Einträge');
+//\define('_AM_WGHOLIDAY_PERM_GLOBAL_APPROVE', 'Permissions global to approve');
+\define('_AM_WGHOLIDAY_PERM_GLOBAL_SUBMIT', 'Globale Berechtigungen zum Senden/Hochladen von Einträgen');
+//\define('_AM_WGHOLIDAY_PERM_GLOBAL_VIEW', 'Globale Berechtigungen zum Ansehen von Einträgen');
+\define('_AM_WGHOLIDAY_PERM_GLOBAL_EDIT_ALL', 'Globale Berechtigungen zum Bearbeiten aller Einträge');
+\define('_AM_WGHOLIDAY_PERM_GLOBAL_EDIT_OWN', 'Globale Berechtigungen zum Bearbeiten eigener Einträge');
+//\define('_AM_WGHOLIDAY_PERM_APPROVE', 'Permissions to approve');
+//\define('_AM_WGHOLIDAY_PERM_APPROVE_DESC', 'Permissions to approve');
+\define('_AM_WGHOLIDAY_PERM_EVENT_VIEW', 'Berechtigungen zum Ansehen der Einträge');
+\define('_AM_WGHOLIDAY_NO_PERMISSIONS_SET', 'Keine Berechtigungen gesetzt');

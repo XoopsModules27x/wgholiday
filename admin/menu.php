@@ -40,16 +40,21 @@ $adminmenu[] = [
     'link' => 'admin/event.php',
     'icon' => 'assets/icons/32/event.png',
 ];
+$adminmenu[] = [
+    'title' => \_MI_WGHOLIDAY_ADMENU3,
+    'link' => 'admin/permission.php',
+    'icon' => 'assets/icons/32/permission.png',
+];
 if ($helper->getConfig('displayTabClone')) {
     $adminmenu[] = [
-        'title' => \_MI_WGHOLIDAY_ADMENU3,
+        'title' => \_MI_WGHOLIDAY_ADMENU_CLONE,
         'link' => 'admin/clone.php',
         'icon' => 'assets/icons/32/clone.png',
     ];
 }
 if ($helper->getConfig('displayTabFeedback')) {
     $adminmenu[] = [
-        'title' => \_MI_WGHOLIDAY_ADMENU4,
+        'title' => \_MI_WGHOLIDAY_ADMENU_FB,
         'link' => 'admin/feedback.php',
         'icon' => 'assets/icons/32/feedback.png',
     ];

@@ -84,6 +84,7 @@ $modversion['templates'] = [
     ['file' => 'wgholiday_admin_event.tpl', 'description' => '', 'type' => 'admin'],
     ['file' => 'wgholiday_admin_clone.tpl', 'description' => '', 'type' => 'admin'],
     ['file' => 'wgholiday_admin_footer.tpl', 'description' => '', 'type' => 'admin'],
+    ['file' => 'wgholiday_admin_permission.tpl', 'description' => '', 'type' => 'admin'],
     // User templates
     ['file' => 'wgholiday_header.tpl', 'description' => ''],
     ['file' => 'wgholiday_index.tpl', 'description' => ''],
@@ -104,6 +105,7 @@ if ($currdirname == $moduleDirName) {
         'name' => \_MI_WGHOLIDAY_SMNAME1,
         'url'  => 'index.php',
     ];
+    /*
     // Sub events
     $modversion['sub'][] = [
         'name' => \_MI_WGHOLIDAY_SMNAME2,
@@ -114,6 +116,7 @@ if ($currdirname == $moduleDirName) {
         'name' => \_MI_WGHOLIDAY_SMNAME3,
         'url'  => 'event.php?op=new',
     ];
+    */
 }
 // ------------------- Default Blocks ------------------- //
 // Events spotlight

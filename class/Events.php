@@ -48,6 +48,8 @@ class Events extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('name', \XOBJ_DTYPE_TXTBOX);
         $this->initVar('header', \XOBJ_DTYPE_TXTBOX);

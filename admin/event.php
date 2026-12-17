@@ -65,6 +65,7 @@ switch ($op) {
         if ($eventsCount > 0) {
             foreach (\array_keys($eventsAll) as $i) {
                 $event = $eventsAll[$i]->getValuesEvents(true);
+                $event['perm_edit'] = $permissionsHandler->permEventEdit($i, $event['submitter']);
                 $block = getBlockInfo($i);
                 if ($block['result']) {
                     if (1 === (int)$block['visible']) {
@@ -112,6 +113,9 @@ switch ($op) {
         }
         break;
     case 'new':
+        if (!$permissionsHandler->getPermGlobalSubmit()) {
+            \redirect_header('index.php', 3, \_NOPERM);
+        }
         $templateMain = 'wgholiday_admin_event.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $adminObject->addItemButton(\_AM_WGHOLIDAY_LIST_EVENTS, 'event.php', 'list');
@@ -122,6 +126,9 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
         break;
     case 'clone':
+        if (!$permissionsHandler->getPermGlobalSubmit()) {
+            \redirect_header('index.php', 3, \_NOPERM);
+        }
         $templateMain = 'wgholiday_admin_event.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $adminObject->addItemButton(\_AM_WGHOLIDAY_LIST_EVENTS, 'event.php', 'list');
@@ -129,6 +136,9 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $evIdSource = Request::getInt('id_source');
+        if (!is_object($evIdSource)) {
+            \redirect_header('index.php', 3, \_AM_WGHOLIDAY_INVALID_PARAM);
+        }
         // Get Form
         $eventObjSource = $eventsHandler->get($evIdSource);
         $eventObj = $eventObjSource->xoopsClone();
@@ -142,8 +152,16 @@ switch ($op) {
         }
         if ($evId > 0) {
             $eventObj = $eventsHandler->get($evId);
+            if (!is_object($eventObj)) {
+                \redirect_header('index.php', 3, \_AM_WGHOLIDAY_INVALID_PARAM);
+            }
+            $permEdit = $permissionsHandler->permEventEdit($evId, $eventObj->getVar('submitter'));
         } else {
             $eventObj = $eventsHandler->create();
+            $permEdit = $permissionsHandler->getPermGlobalSubmit();
+        }
+        if (!$permEdit) {
+            \redirect_header('index.php', 3, \_NOPERM);
         }
         // Set Vars
         $uploaderErrors = '';
@@ -258,6 +276,13 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $eventObj = $eventsHandler->get($evId);
+        if (!is_object($eventObj)) {
+            \redirect_header('index.php', 3, \_AM_WGHOLIDAY_INVALID_PARAM);
+        }
+        $permEdit = $permissionsHandler->permEventEdit($evId, $eventObj->getVar('submitter'));
+        if (!$permEdit) {
+            \redirect_header('index.php', 3, \_NOPERM);
+        }
         $eventObj->start = $start;
         $eventObj->limit = $limit;
         $form = $eventObj->getFormEvents();
@@ -267,6 +292,10 @@ switch ($op) {
         $templateMain = 'wgholiday_admin_event.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $eventObj = $eventsHandler->get($evId);
+        if (!is_object($eventObj)) {
+            \redirect_header('index.php', 3, \_AM_WGHOLIDAY_INVALID_PARAM);
+        }
+        $permEdit = $permissionsHandler->permEventEdit($evId, $eventObj->getVar('submitter'));
         $evName = $eventObj->getVar('name');
         if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
@@ -298,9 +327,12 @@ switch ($op) {
         }
         if ($evId > 0) {
             $eventObj = $eventsHandler->get($evId);
-            // check whether object is valid
-            if (!\is_object($eventObj)) {
-                \redirect_header('event.php?op=list&start=' . $start . '&limit=' . $limit, 5, \_AM_WGHOLIDAY_INVALID_PARAM);
+            if (!is_object($eventObj)) {
+                \redirect_header('index.phpop=list&start=' . $start . '&limit=' . $limit, 3, \_AM_WGHOLIDAY_INVALID_PARAM);
+            }
+            $permEdit = $permissionsHandler->permEventEdit($evId, $eventObj->getVar('submitter'));
+            if (!$permEdit) {
+                \redirect_header('index.php', 3, \_NOPERM);
             }
         } else {
             \redirect_header('event.php?op=list&start=' . $start . '&limit=' . $limit, 5, \_AM_WGHOLIDAY_INVALID_PARAM);

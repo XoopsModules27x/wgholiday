@@ -14,18 +14,20 @@
     * {
         box-sizing: border-box;
     }
-
-    body {
-        margin: 0;
-        padding: 0;
-        background: var(--secondary);
-        color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.65;
+    /* pull <div class="xo-help-menu"> to the top */
+    #help-system > tbody > tr > td {
+        vertical-align: top;
+    }
+    .xo-help-menu {
+        margin-top: 0 !important;
+        border-radius: 5px !important;
+    }
+    /* css for help.html*/
+    #help-template {
+        border-radius: 5px !important;
     }
 
-    .hero {
+    #help-template .hero {
         background: linear-gradient(135deg, var(--primary), var(--primary-dark));
         color: var(--white);
         border-radius: 14px;
@@ -34,19 +36,19 @@
         box-shadow: 0 8px 25px rgba(31, 79, 168, 0.18);
     }
 
-    .hero h2 {
+    #help-template .hero h2 {
         margin: 0 0 10px;
         font-size: 38px;
         line-height: 1.2;
     }
 
-    .hero p {
+    #help-template .hero p {
         margin: 8px 0;
         font-size: 17px;
         opacity: 0.94;
     }
 
-    .badge {
+    #help-template .badge {
         display: inline-block;
         margin-top: 15px;
         padding: 5px 12px;
@@ -56,7 +58,7 @@
         font-weight: 600;
     }
 
-    .card {
+    #help-template .card {
         background: var(--white);
         border: 1px solid var(--border);
         border-radius: 12px;
@@ -65,41 +67,41 @@
         box-shadow: 0 3px 12px rgba(30, 50, 80, 0.05);
     }
 
-    h2 {
+    #help-template h2 {
         margin-top: 0;
         color: var(--text-primary);
         font-size: 25px;
     }
 
-    h3 {
+    #help-template h3 {
         color: var(--primary);
         margin-top: 26px;
     }
-    h4 {
+    #help-template h4 {
         color: var(--primary);
     }
 
-    p:last-child {
+    #help-template p:last-child {
         margin-bottom: 0;
     }
 
-    a {
+    #help-template a {
         color: var(--primary);
         text-decoration: none;
     }
 
-    a:hover {
+    #help-template a:hover {
         text-decoration: underline;
     }
 
-    .toc {
+    #help-template .toc {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
         gap: 10px;
         margin-top: 20px;
     }
 
-    .toc a {
+    #help-template .toc a {
         display: block;
         background: var(--secondary);
         border: 1px solid var(--border);
@@ -108,49 +110,49 @@
         font-weight: 600;
     }
 
-    .toc a:hover {
+    #help-template .toc a:hover {
         background: #eaf1ff;
         text-decoration: none;
     }
 
-    ul, ol {
+    #help-template ul, #help-template ol {
         padding-left: 24px;
     }
 
-    li {
+    #help-template li {
         margin-bottom: 7px;
     }
 
-    .info,
-    .success,
-    .warning {
+    #help-template .info,
+    #help-template .success,
+    #help-template .warning {
         padding: 15px 18px;
         border-radius: 8px;
         margin: 18px 0;
     }
 
-    .info {
+    #help-template .info {
         background: #eef5ff;
         border-left: 4px solid var(--primary);
     }
 
-    .success {
+    #help-template .success {
         background: #eef9f2;
         border-left: 4px solid var(--success);
     }
 
-    .warning {
+    #help-template .warning {
         background: #fff7e8;
         border-left: 4px solid var(--warning);
     }
 
-    .steps {
+    #help-template .steps {
         counter-reset: steps;
         list-style: none;
         padding-left: 0;
     }
 
-    .steps li {
+    #help-template .steps li {
         counter-increment: steps;
         position: relative;
         padding: 14px 16px 14px 55px;
@@ -159,7 +161,7 @@
         border-radius: 8px;
     }
 
-    .steps li::before {
+    #help-template .steps li::before {
         content: counter(steps);
         position: absolute;
         left: 15px;
@@ -174,7 +176,7 @@
         font-weight: 700;
     }
 
-    code {
+    #help-template code {
         padding: 2px 6px;
         border-radius: 4px;
         background: #eef1f5;
@@ -182,30 +184,30 @@
         font-size: 0.92em;
     }
 
-    .table-wrapper {
+    #help-template .table-wrapper {
         overflow-x: auto;
     }
 
-    table {
+    #help-template table {
         width: 100%;
         border-collapse: collapse;
         margin: 15px 0;
     }
 
-    th,
-    td {
+    #help-template th,
+    #help-template td {
         padding: 11px 13px;
         border: 1px solid var(--border);
         text-align: left;
         vertical-align: top;
     }
 
-    th {
+    #help-template th {
         background: var(--secondary);
         font-weight: 700;
     }
 
-    .footer {
+    #help-template .footer {
         text-align: center;
         color: var(--muted);
         font-size: 13px;
@@ -213,19 +215,19 @@
     }
 
     @media (max-width: 600px) {
-        .wrapper {
+        #help-template .wrapper {
             padding: 15px 12px 40px;
         }
 
-        .hero {
+        #help-template .hero {
             padding: 30px 24px;
         }
 
-        .hero h1 {
+        #help-template .hero h1 {
             font-size: 30px;
         }
 
-        .card {
+        #help-template .card {
             padding: 22px 20px;
         }
     }
