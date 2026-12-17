@@ -34,12 +34,9 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
 {
     /**
      * Constructor
-     *
-     * @param \XoopsDatabase $db
      */
-    public function __construct(\XoopsDatabase $db)
+    public function __construct()
     {
-        parent::__construct($db);
     }
 
     /******************************************
@@ -127,10 +124,12 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      *
      * @return bool
      */
+    /*
     public function getPermGlobalView(): bool
     {
         return $this->getPermGlobal(Constants::PERM_GLOBAL_VIEW);
     }
+    */
 
 
     /**
