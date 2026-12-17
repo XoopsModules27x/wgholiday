@@ -40,15 +40,29 @@ if('change_status' === $op) {
     if (!$GLOBALS['xoopsSecurity']->check()) {
         \redirect_header('index.php', 3, \implode(',', $GLOBALS['xoopsSecurity']->getErrors()));
     }
-    $permEdit = \is_object($GLOBALS['xoopsUser']) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
-    if (!$permEdit) {
-        \redirect_header('index.php', 3, \_NOPERM);
-    }
     if ($evId > 0) {
         $eventObj = $eventsHandler->get($evId);
         // check whether object is valid
         if (!\is_object($eventObj)) {
             \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 5, \_MD_WGHOLIDAY_INVALID_PARAM);
+        }
+        $permEdit = false;
+        if ($permissionsHandler->getPermGlobalEditAll()) {
+            $permEdit = true;
+        } else {
+            if (isset($xoopsUser) && \is_object($xoopsUser)) {
+                $mid = XoopsModule::getByDirname('wgholiday')->mid();
+                if ($xoopsUser->isAdmin($mid)) {
+                    $permEdit = true;
+                }
+                $currentuid = $xoopsUser->uid();
+                if ($permissionsHandler->getPermGlobalEditOwn() && $currentuid == $eventObj->getVar('submitter')) {
+                    $permEdit = true;
+                }
+            }
+        }
+        if (!$permEdit) {
+            \redirect_header('index.php', 3, \_NOPERM);
         }
     } else {
         \redirect_header('index.php?op=list&start=' . $start . '&limit=' . $limit, 5, \_MD_WGHOLIDAY_INVALID_PARAM);

@@ -137,6 +137,35 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
      * get perms for current user to view event
      *
      * @param  int $evId
+     * @param  int $evSubmitter
+     * @return bool
+     */
+    public function permEventEdit(int $evId = 0, int $evSubmitter = 0): bool
+    {
+        global $xoopsUser;
+
+        if ($this->getPermGlobalEditAll()) {
+            return true;
+        } else {
+            if (isset($xoopsUser) && \is_object($xoopsUser)) {
+                $mid = XoopsModule::getByDirname('wgholiday')->mid();
+                if ($xoopsUser->isAdmin($mid)) {
+                    return true;
+                }
+                $currentuid = $xoopsUser->uid();
+                if ($this->getPermGlobalEditOwn() && $currentuid == $evSubmitter) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * get perms for current user to view event
+     *
+     * @param  int $evId
      * @return bool
      */
     public function permEventView(int $evId): bool
@@ -163,4 +192,5 @@ class PermissionsHandler extends \XoopsPersistableObjectHandler
 
         return $grouppermHandler->checkRight('wgholiday_eventview', $evId, $my_group_ids, $mid);
     }
+
 }

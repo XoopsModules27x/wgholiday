@@ -119,9 +119,11 @@
                 <td class='center'><{$event.date_created_text|default:false}></td>
                 <td class='center'><{$event.submitter_text|default:false}></td>
                 <td class="center width10 xo-buttons wgholiday-buttons">
-                    <a href="event.php?op=edit&amp;id=<{$event.id|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><i class='fa fa-edit'></i></a>
-                    <a href="event.php?op=clone&amp;id_source=<{$event.id|default:false}>" title="<{$smarty.const._CLONE}>"><i class='fa fa-copy'></i></a>
-                    <a href="event.php?op=delete&amp;id=<{$event.id|default:false}>" title="<{$smarty.const._DELETE}>"><i class='fa fa-trash'></i></a>
+                    <{if $event.perm_edit|default:false}>
+                        <a href="event.php?op=edit&amp;id=<{$event.id|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><i class='fa fa-edit'></i></a>
+                        <a href="event.php?op=clone&amp;id_source=<{$event.id|default:false}>" title="<{$smarty.const._CLONE}>"><i class='fa fa-copy'></i></a>
+                        <a href="event.php?op=delete&amp;id=<{$event.id|default:false}>" title="<{$smarty.const._DELETE}>"><i class='fa fa-trash'></i></a>
+                    <{/if}>
                 </td>
             </tr>
             <{/foreach}>

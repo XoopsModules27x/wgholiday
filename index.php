@@ -61,22 +61,7 @@ if ($eventsCount > 0) {
     // Get All Events
     foreach (\array_keys($eventsAll) as $i) {
         $event = $eventsAll[$i]->getValuesEvents(true);
-        $permEdit = false;
-        if ($permissionsHandler->getPermGlobalEditAll()) {
-            $permEdit = true;
-        } else {
-            if (isset($xoopsUser) && \is_object($xoopsUser)) {
-                $mid = XoopsModule::getByDirname('wgholiday')->mid();
-                if ($xoopsUser->isAdmin($mid)) {
-                    $permEdit = true;
-                }
-                $currentuid = $xoopsUser->uid();
-                if ($permissionsHandler->getPermGlobalEditOwn() && $currentuid == $event['submitter']) {
-                    $permEdit = true;
-                }
-            }
-        }
-        $event['perm_edit'] = $permEdit;
+        $event['perm_edit'] = $permissionsHandler->permEventEdit($i, $event['submitter']);
         if ($event) {
             $keywords[] = $event['name'];
             $GLOBALS['xoopsTpl']->append('events_list', $event);
