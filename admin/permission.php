@@ -28,7 +28,7 @@ use XoopsModules\Wgholiday\Constants;
 require_once __DIR__ . '/header.php';
 
 // Template Index
-$templateMain = 'wgfilemanager_admin_permissions.tpl';
+$templateMain = 'wgholiday_admin_permission.tpl';
 $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('permission.php'));
 
 $op      = Request::getCmd('op', 'global');
@@ -53,8 +53,9 @@ switch ($op) {
         $permDesc = \_AM_WGHOLIDAY_PERM_GLOBAL_DESC;
         $globalPerms = [Constants::PERM_GLOBAL_SUBMIT => \_AM_WGHOLIDAY_PERM_GLOBAL_SUBMIT,
                         Constants::PERM_GLOBAL_EDIT_ALL => \_AM_WGHOLIDAY_PERM_GLOBAL_EDIT_ALL,
-                        Constants::PERM_GLOBAL_EDIT_OWN => \_AM_WGHOLIDAY_PERM_GLOBAL_EDIT_OWN,
-                        Constants::PERM_GLOBAL_VIEW => \_AM_WGHOLIDAY_PERM_GLOBAL_VIEW];
+                        Constants::PERM_GLOBAL_EDIT_OWN => \_AM_WGHOLIDAY_PERM_GLOBAL_EDIT_OWN
+                        //, Constants::PERM_GLOBAL_VIEW => \_AM_WGHOLIDAY_PERM_GLOBAL_VIEW
+                        ];
         break;
     /*case 'approve_directory':
         $formTitle = \_AM_WGHOLIDAY_PERM_APPROVE;
@@ -70,7 +71,7 @@ switch ($op) {
         break;
 }
 $moduleId = $xoopsModule->getVar('mid');
-$permform = new \XoopsGroupPermForm($formTitle, $moduleId, $permName, $permDesc, 'admin/permissions.php');
+$permform = new \XoopsGroupPermForm($formTitle, $moduleId, $permName, $permDesc, 'admin/permission.php');
 $permFound = false;
 if ($op === 'global') {
     foreach ($globalPerms as $gPermId => $gPermName) {

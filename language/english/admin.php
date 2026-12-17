@@ -118,10 +118,9 @@ require_once __DIR__ . '/main.php';
 \define('_AM_WGHOLIDAY_MAINTAINEDBY', ' is maintained by ');
 // Permissions
 \define('_AM_WGHOLIDAY_PERM_GLOBAL', 'Permissions global');
-\define('_AM_WGHOLIDAY_PERM_GLOBAL_DESC', 'Permissions global to check type of.');
-//\define('_AM_WGHOLIDAY_PERM_GLOBAL_APPROVE', 'Permissions global to approve');
+\define('_AM_WGHOLIDAY_PERM_GLOBAL_DESC', 'Permissions global for events');
 \define('_AM_WGHOLIDAY_PERM_GLOBAL_SUBMIT', 'Permissions global to submit/upload');
-\define('_AM_WGHOLIDAY_PERM_GLOBAL_VIEW', 'Permissions global to view');
+//\define('_AM_WGHOLIDAY_PERM_GLOBAL_VIEW', 'Permissions global to view');
 \define('_AM_WGHOLIDAY_PERM_GLOBAL_EDIT_ALL', 'Permissions global to edit all events');
 \define('_AM_WGHOLIDAY_PERM_GLOBAL_EDIT_OWN', 'Permissions global to edit own events');
 //\define('_AM_WGHOLIDAY_PERM_APPROVE', 'Permissions to approve');

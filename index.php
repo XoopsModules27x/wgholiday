@@ -61,8 +61,8 @@ if ($eventsCount > 0) {
     // Get All Events
     foreach (\array_keys($eventsAll) as $i) {
         $event = $eventsAll[$i]->getValuesEvents(true);
-        $event['perm_edit'] = $permissionsHandler->permEventEdit($i, $event['submitter']);
         if ($event) {
+            $event['perm_edit'] = $permissionsHandler->permEventEdit($i, $event['submitter']);
             $keywords[] = $event['name'];
             $GLOBALS['xoopsTpl']->append('events_list', $event);
         }

@@ -84,6 +84,7 @@ $modversion['templates'] = [
     ['file' => 'wgholiday_admin_event.tpl', 'description' => '', 'type' => 'admin'],
     ['file' => 'wgholiday_admin_clone.tpl', 'description' => '', 'type' => 'admin'],
     ['file' => 'wgholiday_admin_footer.tpl', 'description' => '', 'type' => 'admin'],
+    ['file' => 'wgholiday_admin_permission.tpl', 'description' => '', 'type' => 'admin'],
     // User templates
     ['file' => 'wgholiday_header.tpl', 'description' => ''],
     ['file' => 'wgholiday_index.tpl', 'description' => ''],
