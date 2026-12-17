@@ -33,7 +33,7 @@
                     <h3>(<{$event.id|default:false}>) <{$event.name|default:false}></h3>
                 </div>
                 <div class="col-xs-12 col-md-6 wgholiday-index-bottons">
-                    <{if $perm_edit|default:false}>
+                    <{if $event.perm_edit|default:false}>
                         <a class='btn btn-primary' href="admin/event.php?op=edit&amp;id=<{$event.id|default:false}>&amp;start=<{$start|default:0}>&amp;limit=<{$limit|default:0}>" title="<{$smarty.const._EDIT}>"><i class='fa fa-edit'></i></a>
                     <{/if}>
                 </div>
@@ -90,7 +90,7 @@
                         <{$smarty.const._MD_WGHOLIDAY_EVENT_DATE_SHOWTO}>: <{$event.date_showto_text|default:false}>&nbsp;&nbsp;
                         <img src="<{$wgholiday_icons_url|default:false}>/32/<{$event.date_fromto_img|default:false}>" alt="<{$event.date_fromto_status|default:false}>" title="<{$event.date_fromto_status|default:false}>">
                     <{else}>
-                        <{if $perm_edit|default:false}>
+                        <{if $event.perm_edit|default:false}>
                             <form action='event.php' method='post' style='display:inline;'>
                                 <{$token_wgholiday}>
                                 <input type='hidden' name='op' value='change_status'>

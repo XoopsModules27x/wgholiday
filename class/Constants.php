@@ -54,4 +54,10 @@ interface Constants
     public const int ONOFF_TYPE_DATE  = 1;
     public const int ONOFF_TYPE_RADIO = 2;
 
+    // Constants for permissions
+    public const int PERM_GLOBAL_VIEW     = 1;
+    public const int PERM_GLOBAL_SUBMIT   = 2;
+    public const int PERM_GLOBAL_EDIT_ALL = 3;
+    public const int PERM_GLOBAL_EDIT_OWN = 4;
+
 }

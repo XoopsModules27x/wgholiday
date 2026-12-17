@@ -3,6 +3,7 @@
 ==============================================================
  - added permission to view (Goffy)
  - added preference for different view modal/block (goffy)
+ - added new permission handling (goffy)
 
 ==============================================================
 1.0.0 [2025/01/06] XOOPS 2.7.3, PHP 8.4.0

@@ -104,6 +104,7 @@ if ($currdirname == $moduleDirName) {
         'name' => \_MI_WGHOLIDAY_SMNAME1,
         'url'  => 'index.php',
     ];
+    /*
     // Sub events
     $modversion['sub'][] = [
         'name' => \_MI_WGHOLIDAY_SMNAME2,
@@ -114,6 +115,7 @@ if ($currdirname == $moduleDirName) {
         'name' => \_MI_WGHOLIDAY_SMNAME3,
         'url'  => 'event.php?op=new',
     ];
+    */
 }
 // ------------------- Default Blocks ------------------- //
 // Events spotlight

@@ -30,8 +30,9 @@ require_once __DIR__ . '/common.php';
 // ---------------- Admin Menu ----------------
 \define('_MI_WGHOLIDAY_ADMENU1', 'Dashboard');
 \define('_MI_WGHOLIDAY_ADMENU2', 'Einträge');
-\define('_MI_WGHOLIDAY_ADMENU3', 'Klonen');
-\define('_MI_WGHOLIDAY_ADMENU4', 'Feedback');
+\define('_MI_WGHOLIDAY_ADMENU3', 'Berechtigungen');
+\define('_MI_WGHOLIDAY_ADMENU_CLONE', 'Klonen');
+\define('_MI_WGHOLIDAY_ADMENU_FB', 'Feedback');
 \define('_MI_WGHOLIDAY_ABOUT', 'Über');
 
 // ---------------- Admin Nav ----------------

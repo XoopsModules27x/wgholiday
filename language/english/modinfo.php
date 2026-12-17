@@ -29,8 +29,9 @@ require_once __DIR__ . '/common.php';
 // ---------------- Admin Menu ----------------
 \define('_MI_WGHOLIDAY_ADMENU1', 'Dashboard');
 \define('_MI_WGHOLIDAY_ADMENU2', 'Events');
-\define('_MI_WGHOLIDAY_ADMENU3', 'Clone');
-\define('_MI_WGHOLIDAY_ADMENU4', 'Feedback');
+\define('_MI_WGHOLIDAY_ADMENU3', 'Permissions');
+\define('_MI_WGHOLIDAY_ADMENU_CLONE', 'Clone');
+\define('_MI_WGHOLIDAY_ADMENU_FB', 'Feedback');
 \define('_MI_WGHOLIDAY_ABOUT', 'About');
 // ---------------- Admin Nav ----------------
 \define('_MI_WGHOLIDAY_ADMIN_PAGER', 'Admin pager');
