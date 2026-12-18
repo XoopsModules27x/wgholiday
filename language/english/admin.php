@@ -127,3 +127,6 @@ require_once __DIR__ . '/main.php';
 //\define('_AM_WGHOLIDAY_PERM_APPROVE_DESC', 'Permissions to approve');
 \define('_AM_WGHOLIDAY_PERM_EVENT_VIEW', 'Permission to see events');
 \define('_AM_WGHOLIDAY_NO_PERMISSIONS_SET', 'No permission set');
+\define('_AM_WGHOLIDAY_PERM_LIST_ADMINS', 'List of module admins');
+\define('_AM_WGHOLIDAY_PERM_LIST_ADMINS_DESC1', 'All groups which should have permission to submit or edit must have also admin permission for this module');
+\define('_AM_WGHOLIDAY_PERM_LIST_ADMINS_DESC2', 'Groups having admin permission for this module are:');

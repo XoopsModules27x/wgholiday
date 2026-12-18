@@ -51,6 +51,8 @@ $GLOBALS['xoopsTpl']->assign('type_onoff_date', Constants::ONOFF_TYPE_DATE === $
 $GLOBALS['xoopsTpl']->assign('use_different', $useDifferent);
 $GLOBALS['xoopsTpl']->assign('wgholiday_icons_url', \WGHOLIDAY_ICONS_URL);
 
+$isModuleAdmin = \is_object($GLOBALS['xoopsUser']) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
+
 // Tables
 $eventsCount = $eventsHandler->getCountEvents();
 $GLOBALS['xoopsTpl']->assign('eventsCount', $eventsCount);
@@ -62,7 +64,7 @@ if ($eventsCount > 0) {
     foreach (\array_keys($eventsAll) as $i) {
         $event = $eventsAll[$i]->getValuesEvents(true);
         if ($event) {
-            $event['perm_edit'] = $permissionsHandler->permEventEdit($i, $event['submitter']);
+            $event['perm_edit'] = $isModuleAdmin && $permissionsHandler->permEventEdit($i, $event['submitter']);
             $keywords[] = $event['name'];
             $GLOBALS['xoopsTpl']->append('events_list', $event);
         }
