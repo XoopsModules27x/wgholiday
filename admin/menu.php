@@ -40,11 +40,14 @@ $adminmenu[] = [
     'link' => 'admin/event.php',
     'icon' => 'assets/icons/32/event.png',
 ];
-$adminmenu[] = [
-    'title' => \_MI_WGHOLIDAY_ADMENU3,
-    'link' => 'admin/permission.php',
-    'icon' => 'assets/icons/32/permission.png',
-];
+$isSystemAdmin = \is_object($GLOBALS['xoopsUser']) && \in_array(1, $GLOBALS['xoopsUser']->getGroups());
+if ($isSystemAdmin) {
+    $adminmenu[] = [
+        'title' => \_MI_WGHOLIDAY_ADMENU3,
+        'link' => 'admin/permission.php',
+        'icon' => 'assets/icons/32/permission.png',
+    ];
+}
 if ($helper->getConfig('displayTabClone')) {
     $adminmenu[] = [
         'title' => \_MI_WGHOLIDAY_ADMENU_CLONE,

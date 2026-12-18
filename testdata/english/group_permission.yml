@@ -1,1 +1,20 @@
-{  }
+-
+    gperm_groupid: '2'
+    gperm_itemid: '4'
+    gperm_modid: '11'
+    gperm_name: wgholiday_global
+-
+    gperm_groupid: '1'
+    gperm_itemid: '4'
+    gperm_modid: '11'
+    gperm_name: wgholiday_global
+-
+    gperm_groupid: '1'
+    gperm_itemid: '3'
+    gperm_modid: '11'
+    gperm_name: wgholiday_global
+-
+    gperm_groupid: '1'
+    gperm_itemid: '2'
+    gperm_modid: '11'
+    gperm_name: wgholiday_global

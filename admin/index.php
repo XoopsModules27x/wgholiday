@@ -59,7 +59,7 @@ if ($helper->getConfig('displaySampleButton')) {
     $adminObject->addItemButton(\constant('_CO_WGHOLIDAY_ADD_SAMPLEDATA'), \WGHOLIDAY_URL . '/testdata/index.php?op=load');
     $adminObject->addItemButton(\constant('_CO_WGHOLIDAY_SAVE_SAMPLEDATA'), \WGHOLIDAY_URL . '/testdata/index.php?op=save');
 //    $adminObject->addItemButton(\constant('_CO_WGHOLIDAY_EXPORT_SCHEMA'), '__DIR__ . /../../testdata/index.php?op=exportschema', 'add');
-    $adminObject->renderButton('left');
+    $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
 }
 $GLOBALS['xoopsTpl']->assign('index', $adminObject->renderIndex());
 // End Test Data

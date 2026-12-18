@@ -27,8 +27,37 @@ use XoopsModules\Wgholiday\Constants;
 
 require_once __DIR__ . '/header.php';
 
+// get list of all module admins
+$moduleId = $GLOBALS['xoopsModule']->mid();
+
+$permHandler  = xoops_getHandler('groupperm');
+$groupHandler = xoops_getHandler('group');
+
+$criteria = new CriteriaCompo();
+$criteria->add(new Criteria('gperm_name', 'module_admin'));
+$criteria->add(new Criteria('gperm_modid', 1));
+$criteria->add(new Criteria('gperm_itemid', $moduleId));
+
+$permissions = $permHandler->getObjects($criteria);
+
+$adminGroups = [];
+foreach ($permissions as $permission) {
+    $groupId = (int)$permission->getVar('gperm_groupid');
+    $group = $groupHandler->get($groupId);
+    if ($group) {
+        $adminGroups[$groupId] = $group->getVar('name');
+    }
+}
+$GLOBALS['xoopsTpl']->assign('groups_module_admins', $adminGroups);
+
+$isSystemAdmin = \is_object($GLOBALS['xoopsUser']) && \in_array(1, $GLOBALS['xoopsUser']->getGroups());
+if (!$isSystemAdmin) {
+    \redirect_header('index.php', 3, \_NOPERM);
+}
 // Template Index
 $templateMain = 'wgholiday_admin_permission.tpl';
+$GLOBALS['xoTheme']->addStylesheet($style, null);
+
 $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('permission.php'));
 
 $op      = Request::getCmd('op', 'global');
@@ -70,7 +99,7 @@ switch ($op) {
         $eventHandler = $helper->getHandler('Events');
         break;
 }
-$moduleId = $xoopsModule->getVar('mid');
+
 $permform = new \XoopsGroupPermForm($formTitle, $moduleId, $permName, $permDesc, 'admin/permission.php');
 $permFound = false;
 if ($op === 'global') {

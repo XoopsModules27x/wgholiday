@@ -128,3 +128,6 @@ require_once __DIR__ . '/main.php';
 //\define('_AM_WGHOLIDAY_PERM_APPROVE_DESC', 'Permissions to approve');
 \define('_AM_WGHOLIDAY_PERM_EVENT_VIEW', 'Berechtigungen zum Ansehen der Einträge');
 \define('_AM_WGHOLIDAY_NO_PERMISSIONS_SET', 'Keine Berechtigungen gesetzt');
+\define('_AM_WGHOLIDAY_PERM_LIST_ADMINS', 'Liste der Modul-Administratoren');
+\define('_AM_WGHOLIDAY_PERM_LIST_ADMINS_DESC1', 'Alle Gruppen die eine Berechtigung zum Senden oder Bearbeiten haben sollen müssen auch die Administratorrechte für dieses Modul haben');
+\define('_AM_WGHOLIDAY_PERM_LIST_ADMINS_DESC2', 'Gruppen mit Administratorrechte für dieses Modul sind:');
