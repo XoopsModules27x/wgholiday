@@ -1,237 +1,4 @@
-<style>
-    :root {
-        --primary: #2d6cdf;
-        --primary-dark: #1f4fa8;
-        --secondary: #f4f7fb;
-        --border: #dfe5ee;
-        --text: #263238;
-        --muted: #687582;
-        --success: #2e8b57;
-        --warning: #c98200;
-        --white: #ffffff;
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-    /* pull <div class="xo-help-menu"> to the top */
-    #help-system > tbody > tr > td {
-        vertical-align: top;
-    }
-    .xo-help-menu {
-        margin-top: 0 !important;
-        border-radius: 5px !important;
-    }
-    /* css for help.html*/
-    #help-template {
-        border-radius: 5px !important;
-    }
-
-    #help-template .hero {
-        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-        color: var(--white);
-        border-radius: 14px;
-        padding: 45px 40px;
-        margin-bottom: 30px;
-        box-shadow: 0 8px 25px rgba(31, 79, 168, 0.18);
-    }
-
-    #help-template .hero h2 {
-        margin: 0 0 10px;
-        font-size: 38px;
-        line-height: 1.2;
-    }
-
-    #help-template .hero p {
-        margin: 8px 0;
-        font-size: 17px;
-        opacity: 0.94;
-    }
-
-    #help-template .badge {
-        display: inline-block;
-        margin-top: 15px;
-        padding: 5px 12px;
-        border-radius: 20px;
-        background: rgba(255,255,255,0.18);
-        font-size: 13px;
-        font-weight: 600;
-    }
-
-    #help-template .card {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 28px 30px;
-        margin-bottom: 22px;
-        box-shadow: 0 3px 12px rgba(30, 50, 80, 0.05);
-    }
-
-    #help-template h2 {
-        margin-top: 0;
-        color: var(--text-primary);
-        font-size: 25px;
-    }
-
-    #help-template h3 {
-        color: var(--primary);
-        margin-top: 26px;
-    }
-    #help-template h4 {
-        color: var(--primary);
-    }
-
-    #help-template p:last-child {
-        margin-bottom: 0;
-    }
-
-    #help-template a {
-        color: var(--primary);
-        text-decoration: none;
-    }
-
-    #help-template a:hover {
-        text-decoration: underline;
-    }
-
-    #help-template .toc {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 10px;
-        margin-top: 20px;
-    }
-
-    #help-template .toc a {
-        display: block;
-        background: var(--secondary);
-        border: 1px solid var(--border);
-        padding: 11px 14px;
-        border-radius: 8px;
-        font-weight: 600;
-    }
-
-    #help-template .toc a:hover {
-        background: #eaf1ff;
-        text-decoration: none;
-    }
-
-    #help-template ul, #help-template ol {
-        padding-left: 24px;
-    }
-
-    #help-template li {
-        margin-bottom: 7px;
-    }
-
-    #help-template .info,
-    #help-template .success,
-    #help-template .warning {
-        padding: 15px 18px;
-        border-radius: 8px;
-        margin: 18px 0;
-    }
-
-    #help-template .info {
-        background: #eef5ff;
-        border-left: 4px solid var(--primary);
-    }
-
-    #help-template .success {
-        background: #eef9f2;
-        border-left: 4px solid var(--success);
-    }
-
-    #help-template .warning {
-        background: #fff7e8;
-        border-left: 4px solid var(--warning);
-    }
-
-    #help-template .steps {
-        counter-reset: steps;
-        list-style: none;
-        padding-left: 0;
-    }
-
-    #help-template .steps li {
-        counter-increment: steps;
-        position: relative;
-        padding: 14px 16px 14px 55px;
-        margin-bottom: 10px;
-        background: var(--secondary);
-        border-radius: 8px;
-    }
-
-    #help-template .steps li::before {
-        content: counter(steps);
-        position: absolute;
-        left: 15px;
-        top: 12px;
-        width: 28px;
-        height: 28px;
-        line-height: 28px;
-        text-align: center;
-        border-radius: 50%;
-        background: var(--primary);
-        color: var(--white);
-        font-weight: 700;
-    }
-
-    #help-template code {
-        padding: 2px 6px;
-        border-radius: 4px;
-        background: #eef1f5;
-        font-family: Consolas, Monaco, monospace;
-        font-size: 0.92em;
-    }
-
-    #help-template .table-wrapper {
-        overflow-x: auto;
-    }
-
-    #help-template table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 15px 0;
-    }
-
-    #help-template th,
-    #help-template td {
-        padding: 11px 13px;
-        border: 1px solid var(--border);
-        text-align: left;
-        vertical-align: top;
-    }
-
-    #help-template th {
-        background: var(--secondary);
-        font-weight: 700;
-    }
-
-    #help-template .footer {
-        text-align: center;
-        color: var(--muted);
-        font-size: 13px;
-        margin-top: 35px;
-    }
-
-    @media (max-width: 600px) {
-        #help-template .wrapper {
-            padding: 15px 12px 40px;
-        }
-
-        #help-template .hero {
-            padding: 30px 24px;
-        }
-
-        #help-template .hero h1 {
-            font-size: 30px;
-        }
-
-        #help-template .card {
-            padding: 22px 20px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="<{$xoops_url}>/modules/wgholiday/language/help.css">
 
 <div id="help-template" class="outer">
     <h1 class="head">Hilfe:
@@ -592,24 +359,120 @@
             </ul>
         </section>
 
+
         <section class="card" id="permissions">
             <h3>Berechtigungen</h3>
             <p>
-                Die XOOPS-Berechtigungen sollten entsprechend den auf Ihrer
-                Website verwendeten Benutzergruppen konfiguriert werden.
+                wgHoliday verfügt über eine eigene Verwaltung der Berechtigungen.
+                Damit kann festgelegt werden, welche Benutzergruppen Einträge
+                erstellen, bearbeiten und anzeigen dürfen.
+            </p>
+
+            <h4>Berechtigungsverwaltung öffnen</h4>
+            <p>
+                Öffnen Sie in der Moduladministration den Menüpunkt
+                <strong>Berechtigungen</strong>. Über die Auswahl am oberen Rand
+                können Sie zwischen den verschiedenen Berechtigungsarten wechseln.
+            </p>
+
+            <h4>Globale Berechtigungen</h4>
+            <p>
+                Die globalen Berechtigungen gelten für die Verwaltung der Einträge
+                und werden für Benutzergruppen festgelegt.
+            </p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Berechtigung</th>
+                        <th>Beschreibung</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Einträge einreichen / hochladen</strong></td>
+                        <td>
+                            Die Benutzergruppe darf neue Einträge über das
+                            Frontend einreichen.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Alle Einträge bearbeiten</strong></td>
+                        <td>
+                            Die Benutzergruppe darf sämtliche vorhandenen
+                            Einträge bearbeiten.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Eigene Einträge bearbeiten</strong></td>
+                        <td>
+                            Die Benutzergruppe darf nur selbst erstellte
+                            Einträge bearbeiten.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="danger">
+                <strong>Wichtig:</strong>
+                Einsenden und bearbeiten erfolgt im Admin-Bereich. Aus diesem Grund muss die Benutzergruppe, die Events bearbeiten können soll, auch Adminrechte für das Modul wgHoliday haben.
+            </div>
+
+            <h4>Anzeigeberechtigungen für einzelne Einträge</h4>
+            <p>
+                Zusätzlich zu den globalen Berechtigungen kann festgelegt werden,
+                welche Benutzergruppen einen bestimmten Eintrag sehen dürfen.
+            </p>
+            <ol>
+                <li>
+                    Wählen Sie in der Berechtigungsverwaltung
+                    <strong>Berechtigungen zum Anzeigen der Einträge</strong>.
+                </li>
+                <li>
+                    Es wird eine Liste der vorhandenen Einträge angezeigt.
+                </li>
+                <li>
+                    Wählen Sie für jeden Eintrag die Benutzergruppen aus,
+                    die diesen Eintrag anzeigen dürfen.
+                </li>
+                <li>
+                    Speichern Sie die Einstellungen.
+                </li>
+            </ol>
+            <p>
+                Dadurch können unterschiedliche Einträge gezielt für
+                unterschiedliche Benutzergruppen freigegeben werden.
+            </p>
+
+            <div class="info">
+                <strong>Wichtiger Hinweis:</strong>
+                Die Anzeigeberechtigungen bestimmen, welche Benutzergruppen
+                einen Eintrag sehen dürfen. Sie ersetzen nicht die globalen
+                Berechtigungen zum Einreichen oder Bearbeiten von Einträgen.
+            </div>
+
+            <h4>Modul-Administratorberechtigung</h4>
+            <p>
+                Benutzergruppen, die Einträge einreichen oder bearbeiten dürfen,
+                benötigen zusätzlich die XOOPS-Administratorberechtigung
+                für das Modul wgHoliday.
             </p>
             <p>
-                Wenn Benutzer Ereignisse über das Frontend einreichen dürfen,
-                stellen Sie sicher, dass die entsprechenden XOOPS-Berechtigungen
-                für ihre Benutzergruppe aktiviert sind.
+                Kontrollieren Sie daher in der XOOPS-Gruppenverwaltung,
+                ob die betreffenden Gruppen auch über die erforderlichen
+                Modul-Administratorrechte verfügen.
             </p>
+
             <div class="warning">
                 <strong>Sicherheitsempfehlung:</strong>
-                Vergeben Sie Berechtigungen zur Verwaltung und zum Löschen
-                von Ereignissen ausschließlich an vertrauenswürdige
-                Benutzergruppen.
+                Vergeben Sie die Berechtigungen zum Bearbeiten aller Einträge
+                nur an vertrauenswürdige Benutzergruppen. Beschränken Sie
+                die Modul-Administratorrechte auf die tatsächlich benötigten
+                Gruppen.
             </div>
         </section>
+
 
         <section class="card">
             <h3>Typische Anwendungsbereiche</h3>

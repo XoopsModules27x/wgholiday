@@ -1,237 +1,4 @@
-<style>
-    :root {
-        --primary: #2d6cdf;
-        --primary-dark: #1f4fa8;
-        --secondary: #f4f7fb;
-        --border: #dfe5ee;
-        --text: #263238;
-        --muted: #687582;
-        --success: #2e8b57;
-        --warning: #c98200;
-        --white: #ffffff;
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-    /* pull <div class="xo-help-menu"> to the top */
-    #help-system > tbody > tr > td {
-        vertical-align: top;
-    }
-    .xo-help-menu {
-        margin-top: 0 !important;
-        border-radius: 5px !important;
-    }
-    /* css for help.html*/
-    #help-template {
-        border-radius: 5px !important;
-    }
-
-    #help-template .hero {
-        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-        color: var(--white);
-        border-radius: 14px;
-        padding: 45px 40px;
-        margin-bottom: 30px;
-        box-shadow: 0 8px 25px rgba(31, 79, 168, 0.18);
-    }
-
-    #help-template .hero h2 {
-        margin: 0 0 10px;
-        font-size: 38px;
-        line-height: 1.2;
-    }
-
-    #help-template .hero p {
-        margin: 8px 0;
-        font-size: 17px;
-        opacity: 0.94;
-    }
-
-    #help-template .badge {
-        display: inline-block;
-        margin-top: 15px;
-        padding: 5px 12px;
-        border-radius: 20px;
-        background: rgba(255,255,255,0.18);
-        font-size: 13px;
-        font-weight: 600;
-    }
-
-    #help-template .card {
-        background: var(--white);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 28px 30px;
-        margin-bottom: 22px;
-        box-shadow: 0 3px 12px rgba(30, 50, 80, 0.05);
-    }
-
-    #help-template h2 {
-        margin-top: 0;
-        color: var(--text-primary);
-        font-size: 25px;
-    }
-
-    #help-template h3 {
-        color: var(--primary);
-        margin-top: 26px;
-    }
-    #help-template h4 {
-        color: var(--primary);
-    }
-
-    #help-template p:last-child {
-        margin-bottom: 0;
-    }
-
-    #help-template a {
-        color: var(--primary);
-        text-decoration: none;
-    }
-
-    #help-template a:hover {
-        text-decoration: underline;
-    }
-
-    #help-template .toc {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 10px;
-        margin-top: 20px;
-    }
-
-    #help-template .toc a {
-        display: block;
-        background: var(--secondary);
-        border: 1px solid var(--border);
-        padding: 11px 14px;
-        border-radius: 8px;
-        font-weight: 600;
-    }
-
-    #help-template .toc a:hover {
-        background: #eaf1ff;
-        text-decoration: none;
-    }
-
-    #help-template ul, #help-template ol {
-        padding-left: 24px;
-    }
-
-    #help-template li {
-        margin-bottom: 7px;
-    }
-
-    #help-template .info,
-    #help-template .success,
-    #help-template .warning {
-        padding: 15px 18px;
-        border-radius: 8px;
-        margin: 18px 0;
-    }
-
-    #help-template .info {
-        background: #eef5ff;
-        border-left: 4px solid var(--primary);
-    }
-
-    #help-template .success {
-        background: #eef9f2;
-        border-left: 4px solid var(--success);
-    }
-
-    #help-template .warning {
-        background: #fff7e8;
-        border-left: 4px solid var(--warning);
-    }
-
-    #help-template .steps {
-        counter-reset: steps;
-        list-style: none;
-        padding-left: 0;
-    }
-
-    #help-template .steps li {
-        counter-increment: steps;
-        position: relative;
-        padding: 14px 16px 14px 55px;
-        margin-bottom: 10px;
-        background: var(--secondary);
-        border-radius: 8px;
-    }
-
-    #help-template .steps li::before {
-        content: counter(steps);
-        position: absolute;
-        left: 15px;
-        top: 12px;
-        width: 28px;
-        height: 28px;
-        line-height: 28px;
-        text-align: center;
-        border-radius: 50%;
-        background: var(--primary);
-        color: var(--white);
-        font-weight: 700;
-    }
-
-    #help-template code {
-        padding: 2px 6px;
-        border-radius: 4px;
-        background: #eef1f5;
-        font-family: Consolas, Monaco, monospace;
-        font-size: 0.92em;
-    }
-
-    #help-template .table-wrapper {
-        overflow-x: auto;
-    }
-
-    #help-template table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 15px 0;
-    }
-
-    #help-template th,
-    #help-template td {
-        padding: 11px 13px;
-        border: 1px solid var(--border);
-        text-align: left;
-        vertical-align: top;
-    }
-
-    #help-template th {
-        background: var(--secondary);
-        font-weight: 700;
-    }
-
-    #help-template .footer {
-        text-align: center;
-        color: var(--muted);
-        font-size: 13px;
-        margin-top: 35px;
-    }
-
-    @media (max-width: 600px) {
-        #help-template .wrapper {
-            padding: 15px 12px 40px;
-        }
-
-        #help-template .hero {
-            padding: 30px 24px;
-        }
-
-        #help-template .hero h1 {
-            font-size: 30px;
-        }
-
-        #help-template .card {
-            padding: 22px 20px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="<{$xoops_url}>/modules/wgholiday/language/help.css">
 
 <div id="help-template" class="outer">
     <h1 class="head">Help:
@@ -536,23 +303,118 @@
             </ul>
         </section>
 
+
         <section class="card" id="permissions">
             <h3>Permissions</h3>
             <p>
-                XOOPS permissions should be configured according to the roles
-                used on your website.
+                wgHoliday provides its own permission management system.
+                It allows administrators to define which user groups
+                can submit, edit and view events.
+            </p>
+
+            <h4>Opening Permission Management</h4>
+            <p>
+                Open the <strong>Permissions</strong> section in the
+                module administration. Use the selection field at the top
+                to switch between the available permission types.
+            </p>
+
+            <h4>Global Permissions</h4>
+            <p>
+                Global permissions control the management of events
+                and are assigned to user groups.
+            </p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Permission</th>
+                        <th>Description</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Submit / Upload Events</strong></td>
+                        <td>
+                            The user group is allowed to submit new events.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Edit All Events</strong></td>
+                        <td>
+                            The user group is allowed to edit all existing
+                            events.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Edit Own Events</strong></td>
+                        <td>
+                            The user group is allowed to edit only events
+                            created by its own users.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="danger">
+                <strong>Important:</strong>
+                Submitting and editing is handled in admin area. Therefore, the user group which should edit events must additionally have admin permission for module wgHoliday.
+            </div>
+
+            <h4>Viewing Permissions for Individual Events</h4>
+            <p>
+                In addition to global permissions, you can specify which
+                user groups are allowed to view each individual event.
+            </p>
+            <ol>
+                <li>
+                    Select <strong>Permission to see events</strong>
+                    in the permission management section.
+                </li>
+                <li>
+                    A list of existing events will be displayed.
+                </li>
+                <li>
+                    Select the user groups that are allowed to view
+                    each event.
+                </li>
+                <li>
+                    Save your settings.
+                </li>
+            </ol>
+            <p>
+                This allows you to make individual events available
+                to specific user groups.
+            </p>
+
+            <div class="info">
+                <strong>Important:</strong>
+                Viewing permissions determine which user groups can see
+                an event. They do not replace the global permissions
+                required to submit or edit events.
+            </div>
+
+            <h4>Module Administrator Permission</h4>
+            <p>
+                User groups that are allowed to submit or edit events
+                must also have XOOPS administrator permission
+                for the wgHoliday module.
             </p>
             <p>
-                If users should be allowed to submit events from the front end,
-                make sure the corresponding XOOPS permissions are enabled for
-                their user group.
+                Therefore, check the XOOPS group management settings
+                and make sure that the relevant groups also have
+                the required module administrator permissions.
             </p>
+
             <div class="warning">
                 <strong>Security recommendation:</strong>
-                Only grant event administration and deletion permissions to
-                trusted user groups.
+                Grant the permission to edit all events only to trusted
+                user groups. Restrict module administrator permissions
+                to the groups that actually need them.
             </div>
         </section>
+
 
         <section class="card">
             <h3>Typical Use Cases</h3>
