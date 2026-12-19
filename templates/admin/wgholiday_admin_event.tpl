@@ -20,8 +20,8 @@
                     <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_DATE_SHOWTO}></th>
                 <{/if}>
                 <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_STATUS}></th>
-                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_BLOCK}></th>
-                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_PERMVIEW}></th>
+                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_BLOCK}></th>
+                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_PERMVIEW}></th>
                 <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_DATE_CREATED}></th>
                 <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_SUBMITTER}></th>
                 <th class="center width10"><{$smarty.const._AM_WGHOLIDAY_FORM_ACTION}></th>
