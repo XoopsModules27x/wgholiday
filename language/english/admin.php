@@ -50,38 +50,9 @@ require_once __DIR__ . '/main.php';
 \define('_AM_WGHOLIDAY_EVENT_ADD', 'Add Events');
 \define('_AM_WGHOLIDAY_EVENT_EDIT', 'Edit Events');
 // Elements of Events
-\define('_AM_WGHOLIDAY_EVENT_ID', 'Id');
-\define('_AM_WGHOLIDAY_EVENT_NAME', 'Name');
-\define('_AM_WGHOLIDAY_EVENT_HEADER', 'Header');
-\define('_AM_WGHOLIDAY_EVENT_BODY', 'Body');
-\define('_AM_WGHOLIDAY_EVENT_FOOTER', 'Footer');
-\define('_AM_WGHOLIDAY_EVENT_IMAGE', 'Image');
 \define('_AM_WGHOLIDAY_EVENT_IMAGE_UPLOADS', 'Image in %s :');
-\define('_AM_WGHOLIDAY_EVENT_DATE_SHOWFROM', 'Date show from');
-\define('_AM_WGHOLIDAY_EVENT_DATE_SHOWTO', 'Date show to');
-\define('_AM_WGHOLIDAY_EVENT_DATE_WAIT', 'Waiting');
-\define('_AM_WGHOLIDAY_EVENT_DATE_RUNNING', 'Running');
-\define('_AM_WGHOLIDAY_EVENT_DATE_CLOSED', 'Closed');
-\define('_AM_WGHOLIDAY_EVENT_STATUS', 'Status');
-\define('_AM_WGHOLIDAY_EVENT_STATUS_OFFLINE', 'Offline');
-\define('_AM_WGHOLIDAY_EVENT_STATUS_ONLINE', 'Online');
-\define('_AM_WGHOLIDAY_EVENT_DATE_CREATED', 'Date created');
-\define('_AM_WGHOLIDAY_EVENT_SUBMITTER', 'Submitter');
 \define('_AM_WGHOLIDAY_EVENT_PERMVIEW', 'Permission to see this event');
 \define('_AM_WGHOLIDAY_EVENT_PERMVIEW_ALL', 'All');
-//Displaying event items
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY', 'Display');
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY_NONE', 'Do not display');
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK', 'Display only on website');
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL', 'Display only on modal');
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY_BOTH', 'Display on both');
-//Displaying event image
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS', 'Image position:');
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS_TOP', 'Display before body');
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS_LEFT', 'Display on left side of body');
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS_RIGHT', 'Display on right side of body');
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS_BOTTOM', 'Display after body');
-\define('_AM_WGHOLIDAY_EVENT_IMAGE_FOR', 'Image for');
 // Infos concerning blocks
 \define('_AM_WGHOLIDAY_EVENT_BLOCK', 'Block information');
 \define('_AM_WGHOLIDAY_EVENT_BLOCK_ONLINE', 'Block is online');

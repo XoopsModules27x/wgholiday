@@ -5,25 +5,25 @@
     <table class='outer wgholiday-table'>
         <thead>
             <tr class='head'>
-                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_ID}></th>
-                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_NAME}></th>
+                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_ID}></th>
+                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_NAME}></th>
                 <{if $use_header|default:false}>
-                    <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_HEADER}></th>
+                    <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_HEADER}></th>
                 <{/if}>
-                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_BODY}></th>
-                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_IMAGE}></th>
+                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_BODY}></th>
+                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_IMAGE}></th>
                 <{if $use_footer|default:false}>
-                    <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_FOOTER}></th>
+                    <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_FOOTER}></th>
                 <{/if}>
                 <{if $type_onoff_date|default:0}>
-                    <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_DATE_SHOWFROM}></th>
-                    <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_DATE_SHOWTO}></th>
+                    <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_DATE_SHOWFROM}></th>
+                    <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_DATE_SHOWTO}></th>
                 <{/if}>
-                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_STATUS}></th>
-                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_BLOCK}></th>
-                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_PERMVIEW}></th>
-                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_DATE_CREATED}></th>
-                <th class="center"><{$smarty.const._AM_WGHOLIDAY_EVENT_SUBMITTER}></th>
+                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_STATUS}></th>
+                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_BLOCK}></th>
+                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_PERMVIEW}></th>
+                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_DATE_CREATED}></th>
+                <th class="center"><{$smarty.const._MD_WGHOLIDAY_EVENT_SUBMITTER}></th>
                 <th class="center width10"><{$smarty.const._AM_WGHOLIDAY_FORM_ACTION}></th>
             </tr>
         </thead>

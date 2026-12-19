@@ -113,12 +113,12 @@ class Events extends \XoopsObject
         $form = new \XoopsThemeForm($title, 'form', $action, 'post', true);
         $form->setExtra('enctype="multipart/form-data"');
         // Form Text evName
-        $form->addElement(new \XoopsFormText(\_AM_WGHOLIDAY_EVENT_NAME, 'name', 50, 255, $this->getVar('name')), true);
+        $form->addElement(new \XoopsFormText(\_MD_WGHOLIDAY_EVENT_NAME, 'name', 50, 255, $this->getVar('name')), true);
 
         if ($useHeader) {
             // Form Text evHeader
             $editorConfigs = [];
-            $headerTray = new \XoopsFormElementTray(\_AM_WGHOLIDAY_EVENT_HEADER, '<br>');
+            $headerTray = new \XoopsFormElementTray(\_MD_WGHOLIDAY_EVENT_HEADER, '<br>');
             $editorConfigs['name'] = 'header';
             $editorConfigs['value'] = $this->getVar('header', 'e');
             $editorConfigs['rows'] = 5;
@@ -130,11 +130,11 @@ class Events extends \XoopsObject
             // Form Radio headerDisplay
             if ($useDifferent) {
                 $headerDisplay = $this->isNew() ? Constants::DISPLAY_BOTH : $this->getVar('header_display');
-                $headerDisplaySelect = new \XoopsFormRadio(\_AM_WGHOLIDAY_EVENT_DISPLAY, 'header_display', $headerDisplay);
-                $headerDisplaySelect->addOption(Constants::DISPLAY_NONE, \_AM_WGHOLIDAY_EVENT_DISPLAY_NONE);
-                $headerDisplaySelect->addOption(Constants::DISPLAY_BOTH, \_AM_WGHOLIDAY_EVENT_DISPLAY_BOTH);
-                $headerDisplaySelect->addOption(Constants::DISPLAY_ONLYBLOCK, \_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK);
-                $headerDisplaySelect->addOption(Constants::DISPLAY_ONLYMODAL, \_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL);
+                $headerDisplaySelect = new \XoopsFormRadio(\_MD_WGHOLIDAY_EVENT_DISPLAY, 'header_display', $headerDisplay);
+                $headerDisplaySelect->addOption(Constants::DISPLAY_NONE, \_MD_WGHOLIDAY_EVENT_DISPLAY_NONE);
+                $headerDisplaySelect->addOption(Constants::DISPLAY_BOTH, \_MD_WGHOLIDAY_EVENT_DISPLAY_BOTH);
+                $headerDisplaySelect->addOption(Constants::DISPLAY_ONLYBLOCK, \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK);
+                $headerDisplaySelect->addOption(Constants::DISPLAY_ONLYMODAL, \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL);
                 $headerTray->addElement($headerDisplaySelect);
             } else {
                 $headerTray->addElement(new \XoopsFormHidden('header_display', Constants::DISPLAY_BOTH));
@@ -153,14 +153,14 @@ class Events extends \XoopsObject
         $editorConfigs['width'] = '100%';
         $editorConfigs['height'] = '400px';
         $editorConfigs['editor'] = $editor;
-        $form->addElement(new \XoopsFormEditor(\_AM_WGHOLIDAY_EVENT_BODY, 'body', $editorConfigs), true);
+        $form->addElement(new \XoopsFormEditor(\_MD_WGHOLIDAY_EVENT_BODY, 'body', $editorConfigs), true);
 
         // Form Image evImage
         // Form Image evImage: Select Uploaded Image
         $getEvImage = $this->getVar('image');
         $evImage = $getEvImage ?: 'blank.gif';
         $imageDirectory = '/uploads/wgholiday/images';
-        $imageTray = new \XoopsFormElementTray(\_AM_WGHOLIDAY_EVENT_IMAGE, '<br>');
+        $imageTray = new \XoopsFormElementTray(\_MD_WGHOLIDAY_EVENT_IMAGE, '<br>');
         $imageSelect = new \XoopsFormSelect(\sprintf(\_AM_WGHOLIDAY_EVENT_IMAGE_UPLOADS, ".$imageDirectory/"), 'image', $evImage, 5);
         $imageArray = \XoopsLists::getImgListAsArray( \XOOPS_ROOT_PATH . $imageDirectory );
         foreach ($imageArray as $image1) {
@@ -177,20 +177,20 @@ class Events extends \XoopsObject
         $imageTray->addElement(new \XoopsFormLabel(\_AM_WGHOLIDAY_FORM_UPLOAD_IMG_HEIGHT, $helper->getConfig('maxheight_image') . ' px'));
         // Form Radio imagePos
         $imagePos = $this->isNew() ? Constants::IMAGE_POS_TOP : $this->getVar('image_pos');
-        $imagePosSelect = new \XoopsFormRadio('<br>' . \_AM_WGHOLIDAY_EVENT_IMAGEPOS, 'image_pos', $imagePos);
-        $imagePosSelect->addOption(Constants::IMAGE_POS_TOP, \_AM_WGHOLIDAY_EVENT_IMAGEPOS_TOP);
-        $imagePosSelect->addOption(Constants::IMAGE_POS_LEFT, \_AM_WGHOLIDAY_EVENT_IMAGEPOS_LEFT);
-        $imagePosSelect->addOption(Constants::IMAGE_POS_RIGHT, \_AM_WGHOLIDAY_EVENT_IMAGEPOS_RIGHT);
-        $imagePosSelect->addOption(Constants::IMAGE_POS_BOTTOM, \_AM_WGHOLIDAY_EVENT_IMAGEPOS_BOTTOM);
+        $imagePosSelect = new \XoopsFormRadio('<br>' . \_MD_WGHOLIDAY_EVENT_IMAGEPOS, 'image_pos', $imagePos);
+        $imagePosSelect->addOption(Constants::IMAGE_POS_TOP, \_MD_WGHOLIDAY_EVENT_IMAGEPOS_TOP);
+        $imagePosSelect->addOption(Constants::IMAGE_POS_LEFT, \_MD_WGHOLIDAY_EVENT_IMAGEPOS_LEFT);
+        $imagePosSelect->addOption(Constants::IMAGE_POS_RIGHT, \_MD_WGHOLIDAY_EVENT_IMAGEPOS_RIGHT);
+        $imagePosSelect->addOption(Constants::IMAGE_POS_BOTTOM, \_MD_WGHOLIDAY_EVENT_IMAGEPOS_BOTTOM);
         $imageTray->addElement($imagePosSelect);
         // Image display options
         if ($useDifferent) {
             $imageDisplay = $this->isNew() ? Constants::DISPLAY_BOTH : $this->getVar('image_display');
-            $imageDisplaySelect = new \XoopsFormRadio(\_AM_WGHOLIDAY_EVENT_DISPLAY, 'image_display',$imageDisplay);
-            $imageDisplaySelect->addOption(Constants::DISPLAY_NONE, \_AM_WGHOLIDAY_EVENT_DISPLAY_NONE);
-            $imageDisplaySelect->addOption(Constants::DISPLAY_BOTH, \_AM_WGHOLIDAY_EVENT_DISPLAY_BOTH);
-            $imageDisplaySelect->addOption(Constants::DISPLAY_ONLYBLOCK, \_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK);
-            $imageDisplaySelect->addOption(Constants::DISPLAY_ONLYMODAL, \_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL);
+            $imageDisplaySelect = new \XoopsFormRadio(\_MD_WGHOLIDAY_EVENT_DISPLAY, 'image_display',$imageDisplay);
+            $imageDisplaySelect->addOption(Constants::DISPLAY_NONE, \_MD_WGHOLIDAY_EVENT_DISPLAY_NONE);
+            $imageDisplaySelect->addOption(Constants::DISPLAY_BOTH, \_MD_WGHOLIDAY_EVENT_DISPLAY_BOTH);
+            $imageDisplaySelect->addOption(Constants::DISPLAY_ONLYBLOCK, \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK);
+            $imageDisplaySelect->addOption(Constants::DISPLAY_ONLYMODAL, \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL);
             $imageTray->addElement($imageDisplaySelect);
         } else {
             $imageTray->addElement(new \XoopsFormHidden('image_display', Constants::DISPLAY_BOTH));
@@ -198,7 +198,7 @@ class Events extends \XoopsObject
         $form->addElement($imageTray);
         // Form Text evFooter
         if ($useFooter) {
-            $footerTray = new \XoopsFormElementTray(\_AM_WGHOLIDAY_EVENT_FOOTER, '<br>');
+            $footerTray = new \XoopsFormElementTray(\_MD_WGHOLIDAY_EVENT_FOOTER, '<br>');
             $editorConfigs['name'] = 'footer';
             $editorConfigs['value'] = $this->getVar('footer', 'e');
             $editorConfigs['rows'] = 5;
@@ -210,11 +210,11 @@ class Events extends \XoopsObject
             // Form Radio footerDisplay
             if ($useDifferent) {
                 $footerDisplay = $this->isNew() ? Constants::DISPLAY_BOTH : $this->getVar('footer_display');
-                $footerDisplaySelect = new \XoopsFormRadio(\_AM_WGHOLIDAY_EVENT_DISPLAY, 'footer_display', $footerDisplay);
-                $footerDisplaySelect->addOption(Constants::DISPLAY_NONE, \_AM_WGHOLIDAY_EVENT_DISPLAY_NONE);
-                $footerDisplaySelect->addOption(Constants::DISPLAY_BOTH, \_AM_WGHOLIDAY_EVENT_DISPLAY_BOTH);
-                $footerDisplaySelect->addOption(Constants::DISPLAY_ONLYBLOCK, \_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK);
-                $footerDisplaySelect->addOption(Constants::DISPLAY_ONLYMODAL, \_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL);
+                $footerDisplaySelect = new \XoopsFormRadio(\_MD_WGHOLIDAY_EVENT_DISPLAY, 'footer_display', $footerDisplay);
+                $footerDisplaySelect->addOption(Constants::DISPLAY_NONE, \_MD_WGHOLIDAY_EVENT_DISPLAY_NONE);
+                $footerDisplaySelect->addOption(Constants::DISPLAY_BOTH, \_MD_WGHOLIDAY_EVENT_DISPLAY_BOTH);
+                $footerDisplaySelect->addOption(Constants::DISPLAY_ONLYBLOCK, \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK);
+                $footerDisplaySelect->addOption(Constants::DISPLAY_ONLYMODAL, \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL);
                 $footerTray->addElement($footerDisplaySelect);
             } else {
                 $footerTray->addElement(new \XoopsFormHidden('footer_display', Constants::DISPLAY_BOTH));
@@ -228,10 +228,10 @@ class Events extends \XoopsObject
         if (Constants::ONOFF_TYPE_DATE === $typeOnOff) {
             // Form Text Date Select evDate_showfrom
             $evDate_showfrom = $this->isNew() ? \time() : $this->getVar('date_showfrom');
-            $form->addElement(new \XoopsFormTextDateSelect(\_AM_WGHOLIDAY_EVENT_DATE_SHOWFROM, 'date_showfrom', '', $evDate_showfrom));
+            $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGHOLIDAY_EVENT_DATE_SHOWFROM, 'date_showfrom', '', $evDate_showfrom));
             // Form Text Date Select evDate_showto
             $evDate_showto = $this->isNew() ? \strtotime('+1 day') : $this->getVar('date_showto');
-            $form->addElement(new \XoopsFormTextDateSelect(\_AM_WGHOLIDAY_EVENT_DATE_SHOWTO, 'date_showto', '', $evDate_showto));
+            $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGHOLIDAY_EVENT_DATE_SHOWTO, 'date_showto', '', $evDate_showto));
             // Form Radio on-/offline evStatus
             $form->addElement(new \XoopsFormHidden('status', Constants::STATUS_OFFLINE));
         } else {
@@ -240,9 +240,9 @@ class Events extends \XoopsObject
             $form->addElement(new \XoopsFormHidden('date_showto', ''));
             // Form Radio on-/offline evStatus
             $evStatus = $this->isNew() ? Constants::STATUS_OFFLINE : $this->getVar('status');
-            $evStatusSelect = new \XoopsFormRadio(\_AM_WGHOLIDAY_EVENT_STATUS, 'status', $evStatus);
-            $evStatusSelect->addOption(Constants::STATUS_OFFLINE, \_AM_WGHOLIDAY_EVENT_STATUS_OFFLINE);
-            $evStatusSelect->addOption(Constants::STATUS_ONLINE, \_AM_WGHOLIDAY_EVENT_STATUS_ONLINE);
+            $evStatusSelect = new \XoopsFormRadio(\_MD_WGHOLIDAY_EVENT_STATUS, 'status', $evStatus);
+            $evStatusSelect->addOption(Constants::STATUS_OFFLINE, \_MD_WGHOLIDAY_EVENT_STATUS_OFFLINE);
+            $evStatusSelect->addOption(Constants::STATUS_ONLINE, \_MD_WGHOLIDAY_EVENT_STATUS_ONLINE);
             $form->addElement($evStatusSelect);
         }
 
@@ -268,11 +268,11 @@ class Events extends \XoopsObject
 
         // Form Text Date Select evDate_created
         $evDate_created = $this->isNew() ? \time() : $this->getVar('date_created');
-        $form->addElement(new \XoopsFormTextDateSelect(\_AM_WGHOLIDAY_EVENT_DATE_CREATED, 'date_created', '', $evDate_created));
+        $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGHOLIDAY_EVENT_DATE_CREATED, 'date_created', '', $evDate_created));
         // Form Select User evSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $evSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_AM_WGHOLIDAY_EVENT_SUBMITTER, 'submitter', false, $evSubmitter));
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGHOLIDAY_EVENT_SUBMITTER, 'submitter', false, $evSubmitter));
         // To Save
         $form->addElement(new \XoopsFormHidden('op', 'save'));
         $form->addElement(new \XoopsFormHidden('start', $this->start));
@@ -364,18 +364,19 @@ class Events extends \XoopsObject
                 $ret['date_showto_text']    = \formatTimestamp($this->getVar('date_showto'), 's');
                 if ($this->getVar('date_showto') < time()) {
                     $ret['date_fromto_img'] = '0.png';
-                    $ret['date_fromto_status'] = \_AM_WGHOLIDAY_EVENT_DATE_CLOSED;
+                    $ret['date_fromto_status'] = \_MD_WGHOLIDAY_EVENT_DATE_CLOSED;
                 } else {
                     if ($this->getVar('date_showfrom') > time()) {
                         $ret['date_fromto_img'] = 'waiting.png';
-                        $ret['date_fromto_status'] = \_AM_WGHOLIDAY_EVENT_DATE_WAIT;
+                        $ret['date_fromto_status'] = \_MD_WGHOLIDAY_EVENT_DATE_WAIT;
                     } else {
                         $ret['date_fromto_img'] = '1.png';
-                        $ret['date_fromto_status'] = \_AM_WGHOLIDAY_EVENT_DATE_RUNNING;
+                        $ret['date_fromto_status'] = \_MD_WGHOLIDAY_EVENT_DATE_RUNNING;
                     }
                 }
             } else {
-                $ret['status_text']         = $this->getStatusText((int)$this->getVar('status'));
+                $ret['status_text']       = $this->getStatusText((int)$this->getVar('status'));
+                $ret['status_text_descr'] = (int)$this->getVar('status') == Constants::STATUS_ONLINE ? _MD_WGHOLIDAY_EVENT_STATUS_ONLINE_DESCR : _MD_WGHOLIDAY_EVENT_STATUS_OFFLINE_DESCR;
             }
             $ret['date_created_text']   = \formatTimestamp($this->getVar('date_created'), 's');
             $ret['submitter_text']      = \XoopsUser::getUnameFromId($this->getVar('submitter'));
@@ -392,17 +393,12 @@ class Events extends \XoopsObject
     public function getImagePosText(int $imagePos): string
     {
         $lang = [];
-        if (defined('_AM_WGHOLIDAY_EVENT_IMAGEPOS_TOP')) {
-            $lang[Constants::IMAGE_POS_TOP] = \_AM_WGHOLIDAY_EVENT_IMAGEPOS_TOP;
-            $lang[Constants::IMAGE_POS_LEFT] = \_AM_WGHOLIDAY_EVENT_IMAGEPOS_LEFT;
-            $lang[Constants::IMAGE_POS_RIGHT] = \_AM_WGHOLIDAY_EVENT_IMAGEPOS_RIGHT;
-            $lang[Constants::IMAGE_POS_BOTTOM] = \_AM_WGHOLIDAY_EVENT_IMAGEPOS_BOTTOM;
-        } else {
-            $lang[Constants::IMAGE_POS_TOP] = \_MD_WGHOLIDAY_EVENT_IMAGEPOS_TOP;
-            $lang[Constants::IMAGE_POS_LEFT] = \_MD_WGHOLIDAY_EVENT_IMAGEPOS_LEFT;
-            $lang[Constants::IMAGE_POS_RIGHT] = \_MD_WGHOLIDAY_EVENT_IMAGEPOS_RIGHT;
-            $lang[Constants::IMAGE_POS_BOTTOM] = \_MD_WGHOLIDAY_EVENT_IMAGEPOS_BOTTOM;
-        }
+
+        $lang[Constants::IMAGE_POS_TOP]    = \_MD_WGHOLIDAY_EVENT_IMAGEPOS_TOP;
+        $lang[Constants::IMAGE_POS_LEFT]   = \_MD_WGHOLIDAY_EVENT_IMAGEPOS_LEFT;
+        $lang[Constants::IMAGE_POS_RIGHT]  = \_MD_WGHOLIDAY_EVENT_IMAGEPOS_RIGHT;
+        $lang[Constants::IMAGE_POS_BOTTOM] = \_MD_WGHOLIDAY_EVENT_IMAGEPOS_BOTTOM;
+
         return $lang[$imagePos];
     }
 
@@ -414,17 +410,12 @@ class Events extends \XoopsObject
     public function getDisplayText(int $valueDisplay): string
     {
         $lang = [];
-        if (defined('_AM_WGHOLIDAY_EVENT_DISPLAY_NONE')) {
-            $lang[Constants::DISPLAY_NONE] = \_AM_WGHOLIDAY_EVENT_DISPLAY_NONE;
-            $lang[Constants::DISPLAY_BOTH] = \_AM_WGHOLIDAY_EVENT_DISPLAY_BOTH;
-            $lang[Constants::DISPLAY_ONLYBLOCK] = \_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK;
-            $lang[Constants::DISPLAY_ONLYMODAL] = \_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL;
-        } else {
-            $lang[Constants::DISPLAY_NONE] = \_MD_WGHOLIDAY_EVENT_DISPLAY_NONE;
-            $lang[Constants::DISPLAY_BOTH] = \_MD_WGHOLIDAY_EVENT_DISPLAY_BOTH;
-            $lang[Constants::DISPLAY_ONLYBLOCK] = \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK;
-            $lang[Constants::DISPLAY_ONLYMODAL] = \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL;
-        }
+
+        $lang[Constants::DISPLAY_NONE]      = \_MD_WGHOLIDAY_EVENT_DISPLAY_NONE;
+        $lang[Constants::DISPLAY_BOTH]      = \_MD_WGHOLIDAY_EVENT_DISPLAY_BOTH;
+        $lang[Constants::DISPLAY_ONLYBLOCK] = \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK;
+        $lang[Constants::DISPLAY_ONLYMODAL] = \_MD_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL;
+
         return $lang[$valueDisplay];
     }
 
@@ -436,13 +427,10 @@ class Events extends \XoopsObject
     public function getStatusText(int $status): string
     {
         $lang = [];
-        if (defined('_AM_WGHOLIDAY_EVENT_STATUS_ONLINE')) {
-            $lang[Constants::STATUS_ONLINE] = \_AM_WGHOLIDAY_EVENT_STATUS_ONLINE;
-            $lang[Constants::STATUS_OFFLINE] = \_AM_WGHOLIDAY_EVENT_STATUS_OFFLINE;
-        } else {
-            $lang[Constants::STATUS_ONLINE] = \_MD_WGHOLIDAY_EVENT_STATUS_ONLINE;
-            $lang[Constants::STATUS_OFFLINE] = \_MD_WGHOLIDAY_EVENT_STATUS_OFFLINE;
-        }
+
+        $lang[Constants::STATUS_ONLINE]  = \_MD_WGHOLIDAY_EVENT_STATUS_ONLINE;
+        $lang[Constants::STATUS_OFFLINE] = \_MD_WGHOLIDAY_EVENT_STATUS_OFFLINE;
+
         return $lang[$status];
     }
 }
