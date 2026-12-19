@@ -88,7 +88,6 @@ $modversion['templates'] = [
     // User templates
     ['file' => 'wgholiday_header.tpl', 'description' => ''],
     ['file' => 'wgholiday_index.tpl', 'description' => ''],
-    ['file' => 'wgholiday_event.tpl', 'description' => ''],
     ['file' => 'wgholiday_breadcrumbs.tpl', 'description' => ''],
     ['file' => 'wgholiday_footer.tpl', 'description' => ''],
 ];

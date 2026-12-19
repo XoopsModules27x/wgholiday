@@ -50,38 +50,9 @@ require_once __DIR__ . '/main.php';
 \define('_AM_WGHOLIDAY_EVENT_ADD', 'Eintrag hinzufügen');
 \define('_AM_WGHOLIDAY_EVENT_EDIT', 'Eintrag bearbeiten');
 // Elemente der Einträge
-\define('_AM_WGHOLIDAY_EVENT_ID', 'ID');
-\define('_AM_WGHOLIDAY_EVENT_NAME', 'Name');
-\define('_AM_WGHOLIDAY_EVENT_HEADER', 'Kopfbereich');
-\define('_AM_WGHOLIDAY_EVENT_BODY', 'Inhalt');
-\define('_AM_WGHOLIDAY_EVENT_FOOTER', 'Fußbereich');
-\define('_AM_WGHOLIDAY_EVENT_IMAGE', 'Bild');
 \define('_AM_WGHOLIDAY_EVENT_IMAGE_UPLOADS', 'Bild in %s:');
-\define('_AM_WGHOLIDAY_EVENT_DATE_SHOWFROM', 'Anzeigen von');
-\define('_AM_WGHOLIDAY_EVENT_DATE_SHOWTO', 'Anzeigen bis');
-\define('_AM_WGHOLIDAY_EVENT_DATE_WAIT', 'Warten');
-\define('_AM_WGHOLIDAY_EVENT_DATE_RUNNING', 'Läuft');
-\define('_AM_WGHOLIDAY_EVENT_DATE_CLOSED', 'Abgeschlossen');
-\define('_AM_WGHOLIDAY_EVENT_STATUS', 'Status');
-\define('_AM_WGHOLIDAY_EVENT_STATUS_OFFLINE', 'Offline');
-\define('_AM_WGHOLIDAY_EVENT_STATUS_ONLINE', 'Online');
-\define('_AM_WGHOLIDAY_EVENT_DATE_CREATED', 'Erstellungsdatum');
-\define('_AM_WGHOLIDAY_EVENT_SUBMITTER', 'Ersteller');
 \define('_AM_WGHOLIDAY_EVENT_PERMVIEW', 'Berechtigung zum Ansehen dieses Eintrages');
 \define('_AM_WGHOLIDAY_EVENT_PERMVIEW_ALL', 'Alle');
-// Anzeige der Einträge
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY', 'Anzeigen');
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY_NONE', 'Nicht anzeigen');
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYBLOCK', 'Nur auf der Website anzeigen');
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY_ONLYMODAL', 'Nur im Modal-Fenster anzeigen');
-\define('_AM_WGHOLIDAY_EVENT_DISPLAY_BOTH', 'Auf der Website und im Modal-Fenster anzeigen');
-// Anzeige des Eintragsbildes
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS', 'Bildposition:');
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS_TOP', 'Vor dem Inhalt anzeigen');
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS_LEFT', 'Links neben dem Inhalt anzeigen');
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS_RIGHT', 'Rechts neben dem Inhalt anzeigen');
-\define('_AM_WGHOLIDAY_EVENT_IMAGEPOS_BOTTOM', 'Nach dem Inhalt anzeigen');
-\define('_AM_WGHOLIDAY_EVENT_IMAGE_FOR', 'Bild für');
 // Infos betreffend Blöcke
 \define('_AM_WGHOLIDAY_EVENT_BLOCK', 'Blockinformationen');
 \define('_AM_WGHOLIDAY_EVENT_BLOCK_ONLINE', 'Block ist online');
