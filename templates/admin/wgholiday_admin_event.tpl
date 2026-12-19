@@ -46,8 +46,8 @@
                 <td class=''><{$event.body_short|default:false}></td>
                 <td class='center'>
                     <div><img src="<{$wgholiday_upload_url|default:false}>/images/<{$event.image|default:false}>"
-                              title="<{$smarty.const._AM_WGHOLIDAY_EVENT_IMAGE_FOR}> <{$event.name|default:false}>"
-                              alt="<{$smarty.const._AM_WGHOLIDAY_EVENT_IMAGE_FOR}> <{$event.name|default:false}>" style="max-width:100px" ></div>
+                              title="<{$smarty.const._MD_WGHOLIDAY_EVENT_IMAGE_FOR}> <{$event.name|default:false}>"
+                              alt="<{$smarty.const._MD_WGHOLIDAY_EVENT_IMAGE_FOR}> <{$event.name|default:false}>" style="max-width:100px" ></div>
                     <{if $use_different|default:0}>
                         <div>(<{$event.image_display_text|default:false}>)</div>
                     <{/if}>
