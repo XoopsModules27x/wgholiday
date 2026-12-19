@@ -21,6 +21,11 @@
         text-align: right;
         margin-top: 10px;
     }
+    .wgholiday-status-button img {
+        width: 32px;
+        height: 32px;
+        border: 0;
+    }
 </style>
 
 <{include file='db:wgholiday_header.tpl' }>
@@ -84,7 +89,7 @@
                 <div class="col-xs-12 col-md-4">
                     <h4><{$smarty.const._MD_WGHOLIDAY_EVENT_STATUS}></h4>
                 </div>
-                <div class="col-xs-12 col-md-8">
+                <div class="col-xs-12 col-md-8 wgholiday-index-bottons-">
                     <{if $type_onoff_date|default:0}>
                         <{$smarty.const._MD_WGHOLIDAY_EVENT_DATE_SHOWFROM}>: <{$event.date_showfrom_text|default:false}>&nbsp;&nbsp;
                         <{$smarty.const._MD_WGHOLIDAY_EVENT_DATE_SHOWTO}>: <{$event.date_showto_text|default:false}>&nbsp;&nbsp;
@@ -97,8 +102,10 @@
                                 <input type='hidden' name='id' value='<{$event.id}>'>
                                 <input type='hidden' name='start' value='<{$start|default:0}>'>
                                 <input type='hidden' name='limit' value='<{$limit|default:0}>'>
-                                <label><{$event.status_text|default:false}></label>&nbsp;
-                                <input type='image'  src='<{$wgholiday_icons_url|default:false}>/32/<{$event.status|default:false}>.png' style='border:0;'>
+                                <button type="submit" class="btn btn-primary wgholiday-status-button" title="<{$event.status_text_descr|default:false}>">
+                                    <span><{$event.status_text|default:false}></span>
+                                    <img src="<{$wgholiday_icons_url|default:false}>/32/<{$event.status|default:false}>.png" alt="">
+                                </button>
                             </form>
                         <{else}>
                             <img src="<{$wgholiday_icons_url|default:false}>/32/<{$event.status|default:false}>.png" alt="<{$event.status_text|default:false}>" title="<{$event.status_text|default:false}>">
